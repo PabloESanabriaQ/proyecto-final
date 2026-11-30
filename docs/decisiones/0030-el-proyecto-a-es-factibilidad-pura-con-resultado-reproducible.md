@@ -50,8 +50,9 @@ Alternativas evaluadas:
    `INFACTIBLE` y `TIEMPO_AGOTADO` (`arquitectura.md` §3.1); A no reporta valor objetivo.
 
 2. **El resultado es reproducible:** la misma instancia con la misma `Configuracion` (incluida la
-   `semilla`) devuelve el mismo horario, en cualquier máquina del equipo. La semilla tiene un
-   valor por defecto y se puede cambiar por corrida.
+   `semilla`) devuelve el mismo horario, siempre que se use la misma versión de OR-Tools (la que
+   fija `uv.lock`) y los parámetros de CP-SAT que define AUL-37. La semilla tiene un valor por
+   defecto y se puede cambiar por corrida.
    - Procedencia: criterio propio. Hace falta para que la regresión de las instancias de
      referencia y los tests de integración comparen contra una salida estable.
    - El valor por defecto de la semilla no afecta la validez del horario, solo cuál de los
@@ -90,4 +91,9 @@ decisión nueva que separe dos modos (reproducible para tests y regresión, ráp
 producción), sin tocar el punto 1. Segundo riesgo: que la secretaría académica no acepte un
 horario factible pero desprolijo como resultado del Proyecto A. **La señal:** que lo pida en la
 validación de la Fase 6. En ese caso el pedido se atiende con el Proyecto B, no agregando un
-objetivo a A.
+objetivo a A. Tercer riesgo: que, aun con la misma versión de OR-Tools y los mismos parámetros, el
+horario cambie entre sistemas operativos (Linux, macOS, Windows), porque CP-SAT no documenta esa
+garantía entre binarios distintos. **La señal:** que el caso borde de reproducibilidad pase en una
+máquina y falle en otra, o en el CI. En ese caso la regresión de las instancias de referencia se
+compara contra la validez del horario (cero violaciones en `validar`) y no contra el horario
+exacto, y se registra en una decisión nueva.
