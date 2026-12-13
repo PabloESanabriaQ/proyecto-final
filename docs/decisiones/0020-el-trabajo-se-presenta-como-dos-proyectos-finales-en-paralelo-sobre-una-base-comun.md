@@ -4,6 +4,8 @@
 **Modifica:** 0002 — A y B dejan de ser secuenciales ("A se construye primero; B se apoya en
 A") y pasan a ser dos proyectos en paralelo con una base común construida entre ambos. La
 división en A (duras) y B (relajación y calidad) y lo que comparten no cambian.
+**Modificada por:** [0034](0034-el-proyecto-b-atenua-solo-r7-hasta-un-tope-y-r8-en-una-direccion.md) — en el punto 4, R1/R3 ya no tiene
+holgura: B la integra como dura cuando A la entrega.
 
 ## Contexto
 

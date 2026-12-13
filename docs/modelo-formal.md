@@ -16,7 +16,7 @@ la decisión de la que sale. No decide nada nuevo:
 
 **De dónde sale cada regla.** R1–R11 son las del estado del arte (`aulero_estado_del_arte.pdf`,
 §2.3, material histórico) con lo que las precisan las decisiones 0001, 0004–0009, 0011, 0015,
-0023 y 0032. El objetivo y los estados del resultado salen de 0030 y 0031. La exclusividad de
+0023, 0032 y 0033, y la 0034 en lo que hereda el Proyecto B. El objetivo y los estados del resultado salen de 0030 y 0031. La exclusividad de
 aula no tiene número R en el estado del arte; acá se llama **EA** (HU-2.2).
 
 **Nombres.** Los conjuntos y parámetros llevan al lado el campo del JSON de instancia del que
@@ -184,6 +184,10 @@ no para resolver a escala. La forma habitual en CP-SAT, que respeta las mismas r
 - **R1–R3** con los literales $s_{g,q}$ y, para cada par de comisiones de combinaciones de
   materias distintas del grupo, la no superposición de sus intervalos exigida solo si las dos
   combinaciones están elegidas.
+- **Materias compartidas (0033)**: para cada comisión $c$ de una materia compartida, cada grupo
+  $g$ de su materia y cada comisión $c'$ de otra materia de $g$, la no superposición de $c$ y $c'$
+  exigida salvo que $c$ esté en la combinación elegida de su materia en otro grupo (una
+  `BoolOr` de esos $s_{g',q}$ como literal que la habilita).
 
 Cuál de estas formas usar, y cómo, lo decide AUL-45. Lo que no puede cambiar es el conjunto de
 horarios aceptados: tiene que ser exactamente el de §5.

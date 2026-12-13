@@ -67,7 +67,7 @@ entiende el criterio) y consecuencias solo favorables (sin costo ni señal es pu
 | [0017](0017-las-versiones-base-son-python-3-14-y-node-24-lts.md) | Las versiones base son Python 3.14 y Node 24 LTS | Aceptada |
 | [0018](0018-el-proyecto-funciona-con-cualquier-agente-de-codigo-del-equipo.md) | El proyecto funciona con cualquier agente de código del equipo: Claude Code, Codex o Antigravity/Gemini | Aceptada — implementada de otro modo por 0022 |
 | [0019](0019-backend-y-solver-comparten-un-workspace-de-uv.md) | `backend/` y `solver/` comparten un workspace de uv con un solo entorno y un solo lock | Aceptada |
-| [0020](0020-el-trabajo-se-presenta-como-dos-proyectos-finales-en-paralelo-sobre-una-base-comun.md) | El trabajo se presenta como dos Proyectos Finales (A: 1 persona, B: 2 personas) que avanzan en paralelo sobre una base común | Aceptada — modifica 0002 |
+| [0020](0020-el-trabajo-se-presenta-como-dos-proyectos-finales-en-paralelo-sobre-una-base-comun.md) | El trabajo se presenta como dos Proyectos Finales (A: 1 persona, B: 2 personas) que avanzan en paralelo sobre una base común | Aceptada — modifica 0002; modificada por 0034 |
 | [0021](0021-el-codigo-no-lleva-licencia-hasta-acordarla-con-el-profesor-guia.md) | El código no lleva licencia hasta acordarla con el Profesor Guía | Aceptada |
 | [0022](0022-antigravity-se-integra-tanto-con-agy-como-con-gemini-cli.md) | Antigravity se integra tanto con `agy` como con Gemini CLI | Aceptada — implementa de otro modo 0018 |
 | [0023](0023-el-alcance-es-toda-la-unvime-no-solo-una-carrera.md) | El alcance es toda la UNViMe, no una sola carrera; ISI es el escalón de validación | Aceptada |
@@ -77,4 +77,4 @@ entiende el criterio) y consecuencias solo favorables (sin costo ni señal es pu
 | [0031](0031-el-limite-de-tiempo-por-defecto-es-de-60-segundos-de-reloj.md) | El límite de tiempo por defecto es de 60 segundos de reloj, con búsqueda reproducible | Aceptada |
 | [0032](0032-la-lectura-existencial-de-r1-r3-exige-una-eleccion-global-de-combinaciones-por-grupo.md) | La lectura existencial de R1–R3 exige una elección global de una combinación por materia en cada grupo | Aceptada — modifica 0006; modificada por 0033 y 0034 |
 | [0033](0033-una-comision-de-una-materia-compartida-solo-se-superpone-en-un-grupo-si-la-cursa-otro.md) | Una comisión de una materia compartida solo se superpone con materias de un grupo si la cursa otro grupo | Propuesta — modifica 0032 |
-| [0034](0034-el-proyecto-b-atenua-solo-r7-hasta-un-tope-y-r8-en-una-direccion.md) | El Proyecto B atenúa solo R7 hasta un tope y R8 en una sola dirección; R1–R3 es inviolable | Propuesta — modifica 0009, 0010 y 0032 |
+| [0034](0034-el-proyecto-b-atenua-solo-r7-hasta-un-tope-y-r8-en-una-direccion.md) | El Proyecto B atenúa solo R7 hasta un tope y R8 en una sola dirección; R1–R3 es inviolable | Propuesta — modifica 0009, 0010, 0020 y 0032 |

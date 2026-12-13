@@ -5,6 +5,8 @@
 una dirección.
 **Modifica:** 0009 — de las asignaciones a un tipo no declarado, solo la dirección de uso general
 a especializada es relajable en B.
+**Modifica:** 0020 — en su punto 4, lo que B integra de A es R1–R3 como dura, no su
+relajación.
 **Modifica:** 0032 — su consecuencia "bajo B se relaja el choque entre dos combinaciones
 elegidas" deja de valer.
 
