@@ -1,6 +1,8 @@
 # 0010 — El Proyecto B relaja una lista cerrada de restricciones duras mediante holguras y optimiza en dos niveles
 
 **Estado:** Aceptada — 2026-09-16
+**Modificada por:** [0034](0034-el-proyecto-b-atenua-solo-r7-hasta-un-tope-y-r8-en-una-direccion.md) — R1/R3 sale de la lista de
+relajables y R8 se relaja en una sola dirección.
 
 ## Contexto
 

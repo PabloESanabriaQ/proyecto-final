@@ -1,6 +1,8 @@
 # 0009 — El tipo de aula requerido es exacto, salvo alternativas declaradas explícitamente por la comisión
 
 **Estado:** Aceptada — 2026-09-16
+**Modificada por:** [0034](0034-el-proyecto-b-atenua-solo-r7-hasta-un-tope-y-r8-en-una-direccion.md) — en B solo es relajable asignar
+una comisión que requiere uso general a un tipo especializado no declarado.
 
 ## Contexto
 

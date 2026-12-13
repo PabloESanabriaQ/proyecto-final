@@ -3,6 +3,9 @@
 **Estado:** Aceptada — 2026-11-27
 **Modifica:** 0006 — fija que la combinación cursable se elige una por materia y de forma
 conjunta para todo el grupo, no par a par.
+**Modificada por:** [0033](0033-una-comision-de-una-materia-compartida-solo-se-superpone-en-un-grupo-si-la-cursa-otro.md) — suma la condición de las
+materias compartidas.
+**Modificada por:** [0034](0034-el-proyecto-b-atenua-solo-r7-hasta-un-tope-y-r8-en-una-direccion.md) — R1–R3 no se relaja en B.
 
 ## Contexto
 
