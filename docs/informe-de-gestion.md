@@ -70,10 +70,14 @@ en el [registro de decisiones](decisiones/README.md).
   día y hora; el sistema busca un aula libre o avisa que no hay (0008).
 - **Cada comisión requiere un tipo de aula exacto**, salvo que declare alternativas. Una teoría
   no ocupa un laboratorio a menos que lo pida (0009).
-- **En la segunda versión solo se relajan tres reglas**: choques entre materias del mismo año,
-  sobrecupo del aula (con un tope) y uso de un aula de tipo distinto al pedido. Nunca se relaja
-  que un docente esté en dos lugares, que una práctica pise su teoría, que un docente dé clase
-  cuando no puede, ni que se use un aula reservada por otra carrera (0010).
+- **En la segunda versión solo se relajan dos reglas**: sobrecupo del aula (con un tope) y,
+  para una clase que pide un aula común, usar un aula especializada que no pidió. Nunca se relaja
+  que los alumnos puedan cursar todas las materias de su año, que una clase de laboratorio caiga
+  en un aula sin laboratorio, que un docente esté en dos lugares, que una práctica pise su teoría,
+  que un docente dé clase cuando no puede, ni que se use un aula reservada por otra carrera
+  (0010, 0034).
+- **Una materia compartida entre carreras** puede tener una comisión que se pise con materias de
+  una carrera solo si esa comisión la cursa otra de las carreras (0033).
 - **La jornada es de lunes a sábado, de 8 a 22, en bloques de media hora** (0004). Los turnos
   arrancan como 8–13, 13–18 y 18–22, y se ajustan cuando la institución los defina (0011).
 

@@ -273,7 +273,7 @@ varios dictados por semana, una materia compartida— se resuelva respetando R1�
 existencial, o que el solver diga qué grupo de restricciones impide resolverlo. Con esto el
 Proyecto A queda completo a nivel modelo.
 
-**Equipo:** A. **Decisiones que aplica:** 0001, 0006, 0007, 0015, 0032. **Definición formal:**
+**Equipo:** A. **Decisiones que aplica:** 0001, 0006, 0007, 0015, 0032, 0033. **Definición formal:**
 `modelo-formal.md` (R1–R4, días distintos y prefijados, §5).
 
 ### Historias
@@ -318,6 +318,14 @@ Proyecto A queda completo a nivel modelo.
 - Materia con una teoría con práctica y otra teoría sin práctica: la teoría sola es una
   combinación válida (0032).
 - Materia de un plan sin comisiones en la instancia: no restringe a su grupo (0032).
+- Comisión de una materia compartida que se pisa con una materia de una carrera y es la elegida
+  en la otra: válido (0033).
+- La misma comisión, sin ser la elegida en ningún otro grupo: viola R1–R3, y el validador lo
+  reporta nombrando la comisión y el grupo (0033).
+- Comisión de una materia compartida por dos carreras que se pisa con materias de los dos grupos:
+  viola R1–R3 (0033).
+- Comisión no elegida de una materia no compartida que se pisa con otra materia del grupo: válido
+  mientras el grupo tenga su elección completa (0032, 0033).
 - Juguete completo factible; juguete con un aula menos: factible o infactible con diagnóstico,
   según los datos (el resultado se registra como referencia).
 - Dictado con solo el día pre-fijado: el solver elige bloque y aula; con solo el aula: elige día
@@ -333,6 +341,8 @@ Proyecto A queda completo a nivel modelo.
 - ~~Comisiones pre-fijadas~~ — entrada opcional por dictado, decisión 0015 (2026-09-16).
 - ~~Lectura de R1–R3: par a par o global~~ — global, una combinación por materia elegida en
   conjunto para el grupo, decisión 0032 (2026-11-27).
+- ~~Excepción de R3 en materias compartidas~~ — la comisión que se pisa tiene que estar elegida
+  en otro grupo de su materia, decisión 0033 (2026-12-13).
 - **Optativas:** confirmar que participan de R1 como cualquier materia de su grupo (0005 las
   trata como entrada; falta decir si chocan con las obligatorias del año).
 - Si el **diagnóstico de infactibilidad** (3.7) es parte obligatoria del Proyecto A o se difiere a
@@ -536,15 +546,17 @@ el repo con test de regresión.
 posible, con la lista exacta de qué reglas se violaron, dónde y cuánto, y que sobre una instancia
 factible entregue el mismo resultado que el Proyecto A con cero violaciones.
 
-**Equipo:** B (7.1–7.4), PPS (7.5). **Decisiones que aplica:** 0002, 0010, 0020.
+**Equipo:** B (7.1–7.4), PPS (7.5). **Decisiones que aplica:** 0002, 0010, 0020, 0034.
 
 **Orden interno (0020):** primero las holguras de R7 y R8 sobre la base de recursos de la
-Fase 2, sin esperar a la Fase 3; la holgura de R1/R3 se integra cuando A cierra la Fase 3.
+Fase 2, sin esperar a la Fase 3. R1–R3 no tiene holgura (0034): se integra como dura cuando A
+cierra la Fase 3.
 
 ### Historias
 
 - **HU-7.1** Como integrante CP-SAT, quiero que el modelo B tenga una variable de holgura por
-  instancia de R1/R3, R7 y R8, y mantenga duras todas las demás, para medir cada violación.
+  instancia de R7 (hasta el tope) y de R8 (solo de uso general a un tipo no declarado), y
+  mantenga duras todas las demás, incluida R1–R3 (0034), para medir cada violación.
 - **HU-7.2** Como integrante CP-SAT, quiero que el primer nivel minimice la suma ponderada de
   holguras con pesos tomados de la configuración, para obtener el horario con menos violaciones
   según la prioridad de la institución.
@@ -562,7 +574,15 @@ Fase 2, sin esperar a la Fase 3; la holgura de R1/R3 se integra cuando A cierra 
 - Todos los pesos en cero: el modelo sigue dando un horario (se acepta cualquier violación).
 - Peso de una relajación "infinito" (muy alto): equivale a mantenerla dura.
 - Sobrecupo necesario mayor que el tope: sigue infactible, con diagnóstico.
-- Instancia que necesita las tres relajaciones a la vez.
+- Instancia que necesita las dos relajaciones a la vez.
+- Comisión que requiere uso general, asignada a un laboratorio que no declaró: holgura de R8
+  igual a 1, confirmada por el validador (0034).
+- Comisión que requiere laboratorio, sin aulas libres de su tipo ni de sus alternativos:
+  `INFACTIBLE` también en B, no se ubica en un aula común (0034).
+- Comisión que requiere un laboratorio, asignable solo a un laboratorio de otro tipo no
+  declarado: `INFACTIBLE` también en B (0034).
+- Instancia infactible en A solo por R1–R3: `INFACTIBLE` también en B, con el diagnóstico de A
+  (0034).
 - Violación de R8 con un tipo alternativo declarado: no es violación (0009); con uno no
   declarado: sí.
 - Validador sobre una solución de B: confirma exactamente las violaciones que reporta el solver,

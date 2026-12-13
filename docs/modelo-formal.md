@@ -83,6 +83,7 @@ Proyecto B (0010).
 | $G$ | grupos de conflicto: ternas (carrera, año, cuatrimestre) que aparecen en los planes (0006) | `materias[].planes` |
 | $M_g \subseteq M$ | materias del grupo $g$ que tienen al menos una comisión en la instancia (0032, punto 4) | — |
 | $Q_m$ | combinaciones cursables de la materia $m$, cada una un conjunto de comisiones (0032, punto 3) | — |
+| $G_m \subseteq G$ | grupos de la materia $m$: $G_m = \{ g : m \in M_g \}$; $m$ es **compartida** si $\lvert G_m \rvert \ge 2$ (0033) | — |
 
 **Combinaciones cursables** (0006 y 0032). Para una materia $m$:
 
@@ -194,8 +195,8 @@ Cada restricción tiene la misma ficha:
 - **Fórmula** y **lectura** en castellano.
 - **Origen:** la regla del estado del arte y la decisión que la precisa.
 - **Dónde se implementa:** la historia y la fase.
-- **En B:** si el Proyecto B la mantiene dura o la relaja (0010). La lista de relajables de 0010
-  es cerrada: lo que no figura en ella no se relaja.
+- **En B:** si el Proyecto B la mantiene dura o la relaja (0010, 0034). La lista de relajables
+  de 0034 es cerrada: lo que no figura en ella no se relaja.
 
 El **rótulo** (G, AS, DD, R1…, EA, PF) es el nombre corto con que el validador y el diagnóstico
 nombran la restricción. La forma de esos reportes la fija AUL-50.
@@ -272,10 +273,29 @@ s_{g,q} + s_{g,q'} + o_{c,\delta,\tau} + o_{c',\delta,\tau} \le 3
 - Una materia compartida pertenece a cada uno de sus grupos y en cada uno puede tener elegida
   una combinación distinta.
 
+Una comisión de una materia compartida que se pisa con otra materia de uno de sus grupos tiene
+que estar elegida en otro de sus grupos (0033):
+
+```math
+o_{c,\delta,\tau} + o_{c',\delta,\tau} - 1 \le \sum_{g' \in G_{m(c)} \setminus \{g\}} \ \sum_{q \in Q_{m(c)} : c \in q} s_{g',q}
+\qquad
+\begin{aligned}
+&\forall c \in C : |G_{m(c)}| \ge 2,\ g \in G_{m(c)}, \\
+&\forall c' \in C : m(c') \in M_g \setminus \{m(c)\},\ \delta \in D,\ \tau \in T
+\end{aligned}
+```
+
+- La excepción de R3 tiene así dos formas. En una materia que no es compartida, una comisión no
+  elegida puede pisarse con otra materia del grupo, porque las comisiones de esa materia sirven a
+  la misma cohorte. En una materia compartida, solo puede pisarse si la cursa otra carrera.
+- Esta condición acopla las elecciones de los grupos que comparten una materia: ya no se pueden
+  buscar grupo por grupo.
+
 **Origen:** R1–R3; 0001 (modelo curricular), 0006 (grupo de conflicto), 0023 (todas las
-carreras), 0032 (elección global, qué es una combinación, materias sin comisiones).
+carreras), 0032 (elección global, qué es una combinación, materias sin comisiones), 0033
+(materias compartidas).
 **Dónde:** HU-3.1, HU-3.3 y HU-3.5, Fase 3.
-**En B:** relajable, con una holgura por par de combinaciones elegidas en conflicto (0010).
+**En B:** no se relaja (0034).
 
 ### 5.5 R4 — Práctica y su teoría
 
@@ -323,8 +343,8 @@ x_{c,k,\delta,t,r} = 0 \qquad \forall (c,k) \in J,\ \delta,\ t,\ r \in R : \math
 **Lectura:** una comisión solo se asigna a un aula donde entran todos sus alumnos. Si no hay
 ninguna, la instancia es `INFACTIBLE` en A.
 **Origen:** R7; 0005 (alumnos como dato, el solver elige el aula). **Dónde:** HU-2.2, Fase 2.
-**En B:** relajable hasta un tope de sobrecupo, con una holgura por comisión (0010; tope en
-AUL-51).
+**En B:** relajable hasta un tope de sobrecupo, con una holgura por comisión (0010, 0034; tope
+en AUL-51). Por encima del tope es dura.
 
 ### 5.9 R8 — Tipo de aula, exacto o alternativo
 
@@ -337,7 +357,10 @@ alternativos que declara. En A todos los tipos declarados valen lo mismo.
 **Origen:** R8 (catálogo abierto); 0009; 0027 §6 (lista `tipos_aula_alternativos`). Las
 excepciones por semana que menciona R8 quedan fuera del modelo (0008, §6). **Dónde:** HU-2.2,
 Fase 2.
-**En B:** relajable, con una holgura por comisión asignada a un tipo no declarado (0010).
+**En B:** relajable en una sola dirección (0034): una comisión cuyo tipo requerido es de uso
+general puede asignarse a un tipo no declarado, con una holgura por comisión. Si el tipo
+requerido es especializado, sigue siendo dura. Si un tipo es de uso general es un atributo del
+catálogo $Y$, que el esquema todavía no tiene (AUL-52).
 
 R7 y R8 juntas definen las **aulas admisibles** de cada comisión:
 
@@ -425,14 +448,13 @@ garantía vale cuando la corrida termina antes del límite.
 
 ## 8. Lo que hereda el Proyecto B
 
-El Proyecto B parte de este mismo modelo y relaja solo la lista cerrada de 0010:
+El Proyecto B parte de este mismo modelo y relaja solo la lista cerrada de 0034:
 
 | Restricción | En B |
 |---|---|
-| R1–R3 (§5.4) | Holgura por par de combinaciones elegidas en conflicto |
 | R7 (§5.8) | Holgura por comisión con sobrecupo, hasta un tope (AUL-51) |
-| R8 (§5.9) | Holgura por comisión en un tipo no declarado |
-| G, AS, DD, R4, R5, R6, R11, EA, PF | Duras, igual que en A |
+| R8 (§5.9) | Holgura por comisión de tipo requerido de uso general asignada a un tipo no declarado |
+| G, AS, DD, R1–R3, R4, R5, R6, R11, EA, PF | Duras, igual que en A (R1–R3 por 0034) |
 
 Una instancia factible en A tiene en B todas las holguras en cero (0010, punto 5). La
 formalización de las holguras, los pesos y los dos niveles es del Proyecto B (AUL-49 a AUL-53) y
@@ -453,8 +475,9 @@ no va en este documento.
 - **Materias anuales (Fase 6, 0023).** No hay forma de representarlas en un período cuatrimestral.
 - **Optativas en R1 (Fase 3).** Falta confirmar si participan de §5.4 como cualquier materia de
   su grupo. La fórmula las incluye; si se decide que no, se excluyen de $M_g$.
-- **Escala de R1–R3 y del validador (0032).** Crecen con el cuadrado de las combinaciones del
-  grupo. La cota se mide en la Fase 3 y se decide en la 6.
+- **Escala de R1–R3 y del validador (0032, 0033).** Crecen con el cuadrado de las combinaciones
+  del grupo, y con 0033 el validador busca juntos los grupos conectados por materias compartidas.
+  La cota se mide en la Fase 3 y se decide en la 6.
 
 ## 10. Trazabilidad
 
@@ -466,7 +489,7 @@ test que lo nombra.
 | G | 0004 | HU-2.2 | AUL-45 | Clase de 3 h con última posición 19:00; validador: asignación fuera de grilla |
 | AS | 0007, R9 | HU-2.2 | AUL-45 | Cero comisiones: solución vacía, factible |
 | DD | 0007 | HU-3.4 | — | Dos dictados con docente disponible 2 días o 1 día |
-| R1–R3 | 0001, 0006, 0023, 0032 | HU-3.1, 3.3, 3.5, 3.8 | — | Ejemplos (a) y (b); dos materias de una comisión; grupo de una materia; materia compartida; compatibles de a pares pero sin elección conjunta (0032) |
+| R1–R3 | 0001, 0006, 0023, 0032, 0033 | HU-3.1, 3.3, 3.5, 3.8 | — | Ejemplos (a) y (b); dos materias de una comisión; grupo de una materia; materia compartida; compatibles de a pares pero sin elección conjunta (0032); comisión compartida que se pisa, elegida o no en otro grupo; comisión compartida que se pisa en todos sus grupos (0033) |
 | R4 | 0006 | HU-3.2 | — | 1 teoría y 3 prácticas; 2 teorías con su práctica cada una |
 | R5 | 0007 | HU-2.2, HU-3.6 | AUL-45 | Docente con dos comisiones que solo caben en el mismo bloque; validador: superposición de docente |
 | R6 | 0007, 0010 | HU-2.2, HU-3.6 | AUL-45 | Docente sin no-disponibilidad; disponible un solo día |
@@ -479,4 +502,5 @@ test que lo nombra.
 
 El validador (HU-2.3, AUL-47; HU-3.8) verifica las mismas fórmulas sobre una solución dada, sin
 CP-SAT. Para R1–R3 tiene que encontrar una elección de combinaciones compatible: alcanza con
-que exista una (0032).
+que exista una (0032). Por 0033, la elección se busca junta para los grupos conectados por
+materias compartidas.
