@@ -323,7 +323,7 @@ Proyecto A queda completo a nivel modelo.
 - La misma comisión, sin ser la elegida en ningún otro grupo: viola R1–R3, y el validador lo
   reporta nombrando la comisión y el grupo (0033).
 - Comisión de una materia compartida por dos carreras que se pisa con materias de los dos grupos:
-  viola R1–R3 (0033).
+  válido si está elegida en los dos; si está elegida en uno solo, viola R1–R3 (0033).
 - Comisión no elegida de una materia no compartida que se pisa con otra materia del grupo: válido
   mientras el grupo tenga su elección completa (0032, 0033).
 - Juguete completo factible; juguete con un aula menos: factible o infactible con diagnóstico,

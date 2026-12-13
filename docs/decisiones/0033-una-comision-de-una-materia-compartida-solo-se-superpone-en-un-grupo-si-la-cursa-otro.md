@@ -71,8 +71,8 @@ Alternativas evaluadas:
    - La misma comisión, sin ser la elegida en ningún otro grupo: viola R1–R3, y el validador lo
      reporta nombrando la comisión y el grupo.
    - Comisión de una materia compartida por dos carreras que se pisa con materias de los dos
-     grupos: no puede pertenecer a la elección de "otro" grupo en ninguno de los dos, así que esa
-     ubicación viola R1–R3.
+     grupos: válido solo si está elegida en los dos (cada grupo es el "otro" del otro). Si está
+     elegida en uno solo, el pisotón en ese grupo no lo cubre nadie y viola R1–R3.
    - Comisión no elegida de una materia **no** compartida que se pisa con otra materia del grupo:
      válido mientras el grupo tenga su elección completa ([[0032]]).
 

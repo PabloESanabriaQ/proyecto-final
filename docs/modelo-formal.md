@@ -489,7 +489,7 @@ test que lo nombra.
 | G | 0004 | HU-2.2 | AUL-45 | Clase de 3 h con última posición 19:00; validador: asignación fuera de grilla |
 | AS | 0007, R9 | HU-2.2 | AUL-45 | Cero comisiones: solución vacía, factible |
 | DD | 0007 | HU-3.4 | — | Dos dictados con docente disponible 2 días o 1 día |
-| R1–R3 | 0001, 0006, 0023, 0032, 0033 | HU-3.1, 3.3, 3.5, 3.8 | — | Ejemplos (a) y (b); dos materias de una comisión; grupo de una materia; materia compartida; compatibles de a pares pero sin elección conjunta (0032); comisión compartida que se pisa, elegida o no en otro grupo; comisión compartida que se pisa en todos sus grupos (0033) |
+| R1–R3 | 0001, 0006, 0023, 0032, 0033 | HU-3.1, 3.3, 3.5, 3.8 | — | Ejemplos (a) y (b); dos materias de una comisión; grupo de una materia; materia compartida; compatibles de a pares pero sin elección conjunta (0032); comisión compartida que se pisa, elegida o no en otro grupo; comisión compartida que se pisa en sus dos grupos, elegida en los dos o en uno solo (0033) |
 | R4 | 0006 | HU-3.2 | — | 1 teoría y 3 prácticas; 2 teorías con su práctica cada una |
 | R5 | 0007 | HU-2.2, HU-3.6 | AUL-45 | Docente con dos comisiones que solo caben en el mismo bloque; validador: superposición de docente |
 | R6 | 0007, 0010 | HU-2.2, HU-3.6 | AUL-45 | Docente sin no-disponibilidad; disponible un solo día |
