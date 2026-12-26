@@ -78,3 +78,4 @@ entiende el criterio) y consecuencias solo favorables (sin costo ni señal es pu
 | [0028](0028-el-modelo-b-admite-sobrecupo-acotado-en-aulas-prefijadas.md) | El modelo B admite sobrecupo acotado en aulas prefijadas | Propuesta — propone modificar 0015; pendiente de revisión del equipo |
 | [0029](0029-los-dias-docentes-insuficientes-producen-infactibilidad-con-diagnostico.md) | Los días docentes insuficientes producen infactibilidad con diagnóstico | Propuesta — propone modificar 0007; pendiente de revisión del equipo |
 | [0030](0030-el-proyecto-a-es-factibilidad-pura-con-resultado-reproducible.md) | El Proyecto A es factibilidad pura, sin función objetivo, con resultado reproducible | Aceptada |
+| [0031](0031-el-limite-de-tiempo-por-defecto-es-de-60-segundos-de-reloj.md) | El límite de tiempo por defecto es de 60 segundos de reloj, con búsqueda reproducible | Aceptada |
