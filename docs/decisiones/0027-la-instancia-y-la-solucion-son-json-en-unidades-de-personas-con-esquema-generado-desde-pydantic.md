@@ -153,11 +153,33 @@ Alternativas evaluadas:
    Las colecciones de entidades existen aunque estén vacías. En particular, cero comisiones
    es una entrada válida y puede producir una solución factible vacía, como exige la Fase 2.
 
-6. **Tipos de aula alternativos (AUL-39).** Cada comisión lleva `tipos_aula_alternativos`: una
-   lista de ids de tipos de aula, vacía por defecto. No tiene orden ni repetidos, y no incluye el
-   `tipo_aula` requerido. Sin alternativas, el tipo es exacto ([[0009]]). Si el Proyecto B
-   necesita preferir una alternativa sobre otra, se agrega un peso en una versión menor; hoy no lo
-   pide ninguna decisión.
+6. **Tipos de aula alternativos (AUL-39).** Cada comisión declara el `tipo_aula` requerido y
+   puede incluir `tipos_aula_alternativos`, una lista que se toma como vacía si se omite.
+   Tanto el tipo requerido como los alternativos deben existir en el catálogo `tipos_aula`.
+   La lista contiene ids únicos y distintos del requerido. Su orden no expresa preferencia.
+   Con la lista vacía, solo se admite el tipo requerido. Una alternativa declarada satisface
+   R8 según [[0009]].
+
+   Si el catálogo incluye los tipos `TEO` (aula común) y `LAB` (laboratorio), este fragmento
+   de una comisión es válido.
+
+   ```json
+   {
+     "tipo_aula": "TEO",
+     "tipos_aula_alternativos": ["LAB"]
+   }
+   ```
+
+   | `tipos_aula_alternativos` con `tipo_aula` igual a `TEO` | Resultado al cargar |
+   |---|---|
+   | `tipos_aula_alternativos` omitido o `[]` | Válida. El único tipo admitido es `TEO`. |
+   | `["LAB"]`, con `LAB` en el catálogo | Válida. Se admiten `TEO` y `LAB`. |
+   | `["LBA"]`, con `LBA` ausente del catálogo | Error de validación por tipo desconocido. |
+   | `["LAB", "LAB"]` | Error de validación por tipo alternativo repetido. |
+   | `["TEO"]` | Error de validación por repetir el tipo requerido como alternativa. |
+
+   Si el Proyecto B necesita preferir una alternativa sobre otra, se agrega un peso en una
+   versión menor; hoy no lo pide ninguna decisión.
 
 7. **Qué valida cada capa.** El JSON Schema valida la estructura: tipos, campos obligatorios,
    valores permitidos y patrón de horas `HH:MM` de 00:00 a 23:59. Las comprobaciones entre
