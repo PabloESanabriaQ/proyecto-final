@@ -127,6 +127,85 @@ Alternativas evaluadas:
    }
    ```
 
+   #### Campos obligatorios y valores por defecto (AUL-20)
+
+   Si la columna «Al omitirlo» dice «Error», el campo es obligatorio. Si indica un valor,
+   la carga lo aplica al campo ausente. Se propone aceptar `null` explícito únicamente en
+   los campos marcados como anulables en las tablas.
+
+   **Instancia y período**
+
+   | Campo | Formato | Al omitirlo |
+   |---|---|---|
+   | `version_esquema` | Texto, `1.0` en esta versión | Error |
+   | `periodo` | Objeto de configuración de la grilla | Error |
+   | `carreras`, `materias`, `docentes`, `tipos_aula`, `edificios`, `aulas`, `comisiones` | Listas de objetos. Pueden estar vacías si se cumplen las referencias. | Error |
+   | `periodo.nombre` | Texto descriptivo, anulable | `null` |
+   | `periodo.dias` | Lista de días según el punto 3 | De lunes a sábado ([[0004]]) |
+   | `periodo.jornada` | Objeto con el comienzo y el fin de la jornada | 08:00–22:00 ([[0004]]) |
+   | `periodo.jornada.desde`, `periodo.jornada.hasta` | Horas `HH:MM` | Error si se declara `jornada` |
+   | `periodo.bloque_minutos` | Entero positivo en minutos | `30` ([[0004]]) |
+   | `periodo.turnos` | Lista de rangos que cubren la jornada según el punto 3 | Mañana 08:00–13:00, tarde 13:00–18:00 y noche 18:00–22:00 ([[0011]]) |
+   | `periodo.turnos[].nombre` | Texto único dentro de los turnos | Error en un turno explícito |
+   | `periodo.turnos[].desde`, `periodo.turnos[].hasta` | Horas `HH:MM` | Error en un turno explícito |
+
+   Si la instancia usa una jornada distinta de la predeterminada, los turnos resultantes deben
+   cubrirla según el punto 3. Una jornada incompatible con los turnos por defecto requiere una
+   lista explícita de turnos.
+
+   **Entidades, disponibilidades y aulas**
+
+   | Campo | Formato | Al omitirlo |
+   |---|---|---|
+   | `carreras[].id`, `materias[].id`, `docentes[].id`, `tipos_aula[].id`, `edificios[].id`, `aulas[].id`, `comisiones[].id` | ID de texto según el punto 4 | Error |
+   | `carreras[].nombre`, `materias[].nombre`, `docentes[].nombre`, `tipos_aula[].nombre`, `edificios[].nombre` | Texto descriptivo, anulable | `null` |
+   | `materias[].planes` | Lista con al menos un grupo curricular | Error |
+   | `materias[].planes[].carrera` | ID de una carrera del catálogo | Error |
+   | `materias[].planes[].anio`, `materias[].planes[].cuatrimestre` | Enteros que identifican el grupo curricular junto con la carrera | Error |
+   | `docentes[].no_disponible`, `docentes[].preferencias`, `aulas[].bloqueos` | Listas de franjas horarias | `[]` |
+   | `docentes[].no_disponible[].dia`, `docentes[].preferencias[].dia`, `aulas[].bloqueos[].dia` | Día habilitado del período | Error en una franja declarada |
+   | `docentes[].no_disponible[].desde`, `docentes[].no_disponible[].hasta`, `docentes[].preferencias[].desde`, `docentes[].preferencias[].hasta`, `aulas[].bloqueos[].desde`, `aulas[].bloqueos[].hasta` | Horas `HH:MM` que delimitan la franja | Error en una franja declarada |
+   | `aulas[].bloqueos[].motivo` | Texto descriptivo, anulable | `null`. El bloqueo se aplica igual. |
+   | `aulas[].edificio`, `aulas[].tipo` | IDs de un edificio y un tipo de aula de los catálogos | Error |
+   | `aulas[].capacidad` | Entero positivo de plazas | Error |
+
+   **Comisiones y dictados prefijados**
+
+   | Campo | Formato | Al omitirlo |
+   |---|---|---|
+   | `comisiones[].materia` | ID de una materia del catálogo | Error |
+   | `comisiones[].actividad` | `teoria`, `practica` o `teorico_practica` | Error |
+   | `comisiones[].teoria` | ID de una comisión de teoría de la misma materia para una práctica. `null` para las demás actividades. | Error en una práctica. `null` en las demás actividades. |
+   | `comisiones[].docentes` | Lista con al menos un ID de docente | Error |
+   | `comisiones[].duracion_minutos` | Entero positivo en minutos, alineado con la grilla | Error |
+   | `comisiones[].dictados_por_semana` | Entero positivo con el límite de días habilitados | `1` ([[0007]]) |
+   | `comisiones[].tipo_aula` | ID del tipo de aula requerido | Error |
+   | `comisiones[].tipos_aula_alternativos` | Lista de IDs de tipos de aula según el punto 6 | `[]` |
+   | `comisiones[].alumnos` | Entero positivo de alumnos | Error |
+   | `comisiones[].prefijados` | Lista de dictados con fijaciones | `[]` |
+   | `comisiones[].prefijados[].dictado` | Número de dictado, desde `1` hasta `dictados_por_semana` | Error en un prefijado declarado |
+   | `comisiones[].prefijados[].dia`, `comisiones[].prefijados[].desde`, `comisiones[].prefijados[].aula` | Día habilitado, hora `HH:MM` e ID de aula, respectivamente. Son anulables. | `null` en cada campo ausente. Cada prefijado fija al menos uno. |
+
+   **Campos descriptivos.** Se evaluaron tres opciones para el nombre del período, los
+   nombres de catálogo y el motivo del bloqueo.
+
+   - **Dejarlos opcionales y usar `null` cuando se omiten.** Permite cargar instancias con
+     los datos necesarios para resolver. Algunos registros se identifican solo por su ID
+     o por su franja horaria.
+   - **Exigir todos los textos.** Facilita identificar las instancias y entender cada bloqueo.
+     Obliga a aportar descripciones incluso cuando los datos operativos ya están completos.
+   - **Exigir solo el nombre del período.** Facilita distinguir instancias y corridas.
+     Requiere nombrar también los casos de prueba mínimos.
+
+   **Opción elegida para esta propuesta.** Los nombres del período y de los catálogos y el
+   motivo del bloqueo son opcionales y quedan en `null` al omitirse. Los IDs identifican
+   las entidades y los bloqueos se aplican por aula, día y franja horaria aunque falte el
+   motivo. El objeto `periodo` y los datos operativos sin valor por defecto siguen siendo
+   obligatorios en la propuesta.
+
+   **Pendiente de revisión.** Que el equipo confirme la opción elegida, la obligatoriedad
+   de los datos operativos de las tablas y el tratamiento de `null` explícito.
+
    Lo que fija cada decisión: `planes` es la tabla Materia_Carrera, y la materia no tiene carrera
    propia ([[0006]]); `actividad` es `teoria`, `practica` o `teorico_practica`, y solo una
    práctica lleva `teoria`, que apunta a una comisión de teoría de la misma materia ([[0006]], R4);
